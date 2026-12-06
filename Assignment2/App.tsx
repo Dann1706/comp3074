@@ -7,7 +7,7 @@ import {
   DrawerContentComponentProps,
 } from '@react-navigation/drawer';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 
 import MainScreen from './src/screens/MainScreen';
 import AboutScreen from './src/screens/AboutScreen';
@@ -18,10 +18,7 @@ function CustomDrawerContent(props: DrawerContentComponentProps) {
   const activeRoute = props.state.routes[props.state.index].name;
 
   return (
-    <DrawerContentScrollView
-      {...props}
-      style={styles.drawer}
-    >
+    <View style={styles.drawer}>
       <Text style={styles.drawerTitle}>
         Pay Calculator
       </Text>
@@ -49,7 +46,7 @@ function CustomDrawerContent(props: DrawerContentComponentProps) {
           props.navigation.closeDrawer();
         }}
       />
-    </DrawerContentScrollView>
+    </View>
   );
 }
 
